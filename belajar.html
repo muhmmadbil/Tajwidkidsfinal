@@ -1,0 +1,1976 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modul Pembelajaran TajwidKids</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* =========================================================
+       INOVASI TATA LETAK & TEMA OCEAN BLUE HALAMAN BELAJAR
+       ========================================================= */
+    .container.learn-wide {
+      max-width: 1340px;
+    }
+
+    /* Hero Banner Interaktif dengan Ocean Glow & Dashboard Progres */
+    .learn-header {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0077B6 0%, #006994 50%, #023E8A 100%);
+      padding: 36px 0 42px;
+      border-bottom: 1px solid #48CAE4;
+    }
+
+    .learn-header::before,
+    .learn-header::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(72, 202, 228, 0.25) 0%, rgba(255, 255, 255, 0) 70%);
+      pointer-events: none;
+    }
+
+    .learn-header::before {
+      width: 340px;
+      height: 340px;
+      top: -120px;
+      right: -60px;
+    }
+
+    .learn-header::after {
+      width: 240px;
+      height: 240px;
+      bottom: -110px;
+      left: 8%;
+    }
+
+    .hero-cockpit {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .hero-pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(144, 224, 239, 0.45);
+      color: #FEF08A;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      backdrop-filter: blur(6px);
+    }
+
+    .learn-header h1 {
+      font-size: 1.95rem;
+      line-height: 1.2;
+      margin-bottom: 8px;
+      color: #FFFFFF;
+    }
+
+    .learn-header p {
+      color: #E0F2FE;
+    }
+
+    /* Kartu Gamifikasi & Progres di Hero */
+    .progress-dashboard {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(144, 224, 239, 0.42);
+      backdrop-filter: blur(12px);
+      border-radius: 18px;
+      padding: 18px 20px;
+      color: #ffffff;
+      box-shadow: 0 10px 25px rgba(3, 4, 94, 0.25);
+    }
+
+    .pd-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .pd-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #E0F2FE;
+    }
+
+    .pd-stats {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stat-chip {
+      background: #ffffff;
+      color: #023E8A;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .stat-chip.star {
+      background: #FEF3C7;
+      color: #B45309;
+    }
+
+    .pd-bar-track {
+      width: 100%;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .pd-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #90E0EF, #FFFFFF);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .pd-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: #E0F2FE;
+    }
+
+    .resume-mini-btn {
+      background: #FFB703;
+      color: #023047;
+      border: none;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .resume-mini-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Workspace Layout & Mode Fokus */
+    .learn-layout {
+      display: grid;
+      grid-template-columns: 335px 1fr;
+      gap: 24px;
+      padding: 26px 20px 64px;
+      align-items: start;
+      transition: grid-template-columns 0.25s ease;
+    }
+
+    .learn-layout.focus-mode {
+      grid-template-columns: 1fr;
+    }
+
+    .learn-layout.focus-mode aside {
+      display: none;
+    }
+
+    /* Sidebar Pencarian, Filter & Akordeon Bab */
+    .sidebar {
+      background: #ffffff;
+      border: 1px solid #90E0EF;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 8px 24px rgba(0, 119, 182, 0.09);
+      position: sticky;
+      top: 78px;
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+    }
+
+    .sidebar-search-box {
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .sidebar-search-input {
+      width: 100%;
+      padding: 9px 12px 9px 34px;
+      border: 1.5px solid #90E0EF;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      color: #0F172A;
+      background: #F2F9FC;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .sidebar-search-input:focus {
+      outline: none;
+      border-color: #0077B6;
+      background: #ffffff;
+    }
+
+    .sidebar-search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.85rem;
+      color: #023E8A;
+      pointer-events: none;
+    }
+
+    .filter-pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      margin-bottom: 14px;
+    }
+
+    .filter-pill {
+      background: #F2F9FC;
+      border: 1px solid #90E0EF;
+      color: #023E8A;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 6px 4px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.18s;
+    }
+
+    .filter-pill:hover {
+      background: #CAF0F8;
+    }
+
+    .filter-pill.active {
+      background: #0077B6;
+      border-color: #0077B6;
+      color: #ffffff;
+    }
+
+    .bab-accordion {
+      margin-bottom: 10px;
+      border: 1px solid #CAF0F8;
+      border-radius: 13px;
+      overflow: hidden;
+      background: #ffffff;
+      transition: border-color 0.2s;
+    }
+
+    .bab-accordion.open {
+      border-color: #48CAE4;
+    }
+
+    .side-group-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      background: #F2F9FC;
+      border: none;
+      padding: 11px 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #0F172A;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .side-group-toggle:hover {
+      background: #CAF0F8;
+      color: #023E8A;
+    }
+
+    .bab-accordion.open .side-group-toggle {
+      background: linear-gradient(90deg, #CAF0F8, #F2F9FC);
+      color: #023E8A;
+      border-bottom: 1px solid #90E0EF;
+    }
+
+    .bab-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .bab-num-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: #0077B6;
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .bab-meta-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .bab-count-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: #ffffff;
+      color: #023E8A;
+      border: 1px solid #90E0EF;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .bab-arrow {
+      font-size: 0.7rem;
+      color: #023E8A;
+      transition: transform 0.2s ease;
+    }
+
+    .bab-accordion.open .bab-arrow {
+      transform: rotate(180deg);
+    }
+
+    .subbab-group-list {
+      display: none;
+      flex-direction: column;
+      padding: 6px;
+      gap: 4px;
+      background: #ffffff;
+    }
+
+    .bab-accordion.open .subbab-group-list {
+      display: flex;
+    }
+
+    .bab-btn.sub-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      padding: 8px 10px;
+      margin: 0;
+      border-radius: 9px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      line-height: 1.35;
+      color: #334155;
+      transition: all 0.16s;
+    }
+
+    .bab-btn.sub-btn:hover {
+      background: #F2F9FC;
+      color: #023E8A;
+    }
+
+    .bab-btn.sub-btn.active {
+      background: linear-gradient(135deg, #023E8A, #0077B6);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 119, 182, 0.28);
+    }
+
+    .sub-btn-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .sub-badge {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .sub-badge-materi {
+      background: #FEF3C7;
+      color: #B45309;
+    }
+
+    .sub-badge-kuis {
+      background: #EDE9FE;
+      color: #6D28D9;
+    }
+
+    .sub-badge-game {
+      background: #D1FAE5;
+      color: #047857;
+    }
+
+    .bab-btn.sub-btn.active .sub-badge {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .done-check {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #10B981;
+      flex-shrink: 0;
+      display: none;
+    }
+
+    .bab-btn.sub-btn.completed .done-check {
+      display: inline-block;
+    }
+
+    .bab-btn.sub-btn.active .done-check {
+      color: #FEF08A;
+    }
+
+    /* Stage Utama & Kontrol Atas */
+    .content {
+      background: #ffffff;
+      border: 1px solid #90E0EF;
+      border-radius: 20px;
+      padding: 24px 28px 28px;
+      box-shadow: 0 10px 30px rgba(0, 119, 182, 0.09);
+    }
+
+    .stage-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stage-breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #F2F9FC;
+      border: 1px solid #90E0EF;
+      color: #023E8A;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .stage-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-action-btn {
+      background: #F2F9FC;
+      border: 1px solid #90E0EF;
+      color: #023E8A;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .pill-action-btn:hover {
+      background: #CAF0F8;
+    }
+
+    .pill-action-btn.done-active {
+      background: #10B981;
+      border-color: #10B981;
+      color: #ffffff;
+    }
+
+    /* Strip Navigasi Cepat Antar-Subbab dalam Bab Aktif */
+    .quick-subbab-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 8px 10px;
+      margin-bottom: 18px;
+      background: #F2F9FC;
+      border: 1px solid #90E0EF;
+      border-radius: 12px;
+      scrollbar-width: thin;
+    }
+
+    .quick-pill {
+      white-space: nowrap;
+      border: 1px solid #90E0EF;
+      background: #ffffff;
+      color: #334155;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s;
+      flex-shrink: 0;
+    }
+
+    .quick-pill:hover {
+      border-color: #0077B6;
+      color: #023E8A;
+    }
+
+    .quick-pill.active {
+      background: #0077B6;
+      border-color: #0077B6;
+      color: #ffffff;
+    }
+
+    /* Embed Frame Lebar Penuh (Materi & Kuis) */
+    .embed-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 100% !important;
+      padding-top: 56.25%;
+      background: #0A192F;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid #90E0EF;
+      box-shadow: 0 8px 24px rgba(0, 119, 182, 0.12);
+    }
+
+    .embed-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .form-frame {
+      display: block;
+      width: 100%;
+      height: 740px;
+      border: 2px solid #90E0EF;
+      border-radius: 16px;
+      background: #ffffff;
+    }
+
+    /* Kartu Peluncur Game (Tanpa Embed Iframe) */
+    .game-launcher-card {
+      background: linear-gradient(135deg, #0077B6 0%, #006994 52%, #023E8A 100%);
+      border-radius: 20px;
+      padding: 38px 30px;
+      text-align: center;
+      color: #FFFFFF;
+      border: 2px solid #48CAE4;
+      box-shadow: 0 12px 28px rgba(2, 62, 138, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .game-launcher-card::before {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      top: -90px;
+      right: -70px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 70%);
+      pointer-events: none;
+    }
+
+    .game-icon-circle {
+      width: 74px;
+      height: 74px;
+      border-radius: 22px;
+      margin: 0 auto 16px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 2px solid rgba(254, 240, 138, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      box-shadow: 0 6px 16px rgba(2, 48, 71, 0.25);
+    }
+
+    .game-launcher-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      color: #FEF08A;
+      border: 1px solid rgba(254, 240, 138, 0.4);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .game-launcher-card h4 {
+      font-size: 1.45rem;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+    }
+
+    .game-launcher-card p {
+      color: #E0F2FE;
+      max-width: 600px;
+      margin: 0 auto 24px;
+      font-size: 0.98rem;
+    }
+
+    .game-launch-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .game-launch-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #FFB703;
+      color: #023047;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 14px 28px;
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(2, 48, 71, 0.3);
+      transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+
+    .game-launch-btn:hover {
+      background: #FFA200;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(2, 48, 71, 0.36);
+    }
+
+    .game-launch-btn.alt-btn {
+      background: #FFFFFF;
+      color: #023E8A;
+    }
+
+    .game-launch-btn.alt-btn:hover {
+      background: #E0F2FE;
+      color: #023047;
+    }
+
+    .game-helper-note {
+      margin-top: 16px !important;
+      margin-bottom: 0 !important;
+      font-size: 0.82rem !important;
+      color: #BAE6FD !important;
+    }
+
+    .panel-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid #CAF0F8;
+    }
+
+    .nav-step-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .step-btn {
+      background: linear-gradient(135deg, #023E8A, #0077B6);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(0, 119, 182, 0.24);
+      transition: transform 0.15s, background 0.2s;
+    }
+
+    .step-btn:hover {
+      background: #023E8A;
+      transform: translateY(-1px);
+    }
+
+    .step-btn.secondary {
+      background: #F2F9FC;
+      color: #023E8A;
+      border: 1px solid #90E0EF;
+      box-shadow: none;
+    }
+
+    .step-btn.secondary:hover {
+      background: #CAF0F8;
+      color: #03045E;
+    }
+
+    .embed-note {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: #475569;
+    }
+
+    .embed-note a {
+      color: #0077B6;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    .empty-search-msg {
+      display: none;
+      text-align: center;
+      font-size: 0.84rem;
+      color: #64748B;
+      padding: 18px 10px;
+      background: #F2F9FC;
+      border-radius: 10px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 960px) {
+      .hero-cockpit {
+        grid-template-columns: 1fr;
+      }
+      .learn-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR SEDERHANA ===== -->
+  <header class="navbar">
+    <div class="container learn-wide nav-inner">
+      <a href="index.html" class="logo">TajwidKids</a>
+      <nav class="nav-menu" style="display:flex; position:static; box-shadow:none; padding:0;">
+        <a href="index.html">← Kembali ke Beranda</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== HERO COCKPIT + PROGRESS GAMIFIKASI ===== -->
+  <section class="learn-header">
+    <div class="container learn-wide hero-cockpit">
+      <div>
+        <span class="hero-pill-tag">🌊 Ruang Belajar Interaktif TajwidKids</span>
+        <h1>Modul Pembelajaran Interaktif TajwidKids</h1>
+        <p>Pilih bab dan subbab petualangan untuk mempelajari dasar-dasar ilmu Tajwid lengkap dengan materi visual, 1 kuis latihan, dan 1 game seru di setiap bab.</p>
+      </div>
+
+      <div class="progress-dashboard">
+        <div class="pd-top">
+          <span class="pd-label">Progres Petualanganmu</span>
+          <div class="pd-stats">
+            <span class="stat-chip star" id="starCounter">⭐ 0 Bintang</span>
+            <span class="stat-chip" id="progressPercent">0%</span>
+          </div>
+        </div>
+        <div class="pd-bar-track">
+          <div class="pd-bar-fill" id="progressBarFill"></div>
+        </div>
+        <div class="pd-bottom">
+          <span id="progressDetailText">0 dari 34 subbab selesai</span>
+          <button type="button" class="resume-mini-btn" id="resumeBtn" style="display:none;">▶ Lanjutkan Terakhir</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container learn-wide learn-layout" id="learnWorkspace">
+
+    <!-- ===== SIDEBAR: PENCARIAN, FILTER & DAFTAR BAB/SUBBAB ===== -->
+    <aside>
+      <button class="sidebar-toggle" id="sidebar-toggle">☰ Daftar Bab &amp; Subbab</button>
+      <nav class="sidebar" id="sidebar" aria-label="Daftar bab dan subbab">
+        <h2>Daftar Bab &amp; Subbab</h2>
+
+        <div class="sidebar-search-box">
+          <span class="sidebar-search-icon">🔍</span>
+          <input type="text" id="subbabSearch" class="sidebar-search-input" placeholder="Cari materi, kuis, game...">
+        </div>
+
+        <div class="filter-pills" id="filterPills">
+          <button type="button" class="filter-pill active" data-filter="all">Semua</button>
+          <button type="button" class="filter-pill" data-filter="materi">Materi</button>
+          <button type="button" class="filter-pill" data-filter="kuis">Kuis</button>
+          <button type="button" class="filter-pill" data-filter="game">Game</button>
+        </div>
+
+        <!-- BAB 1: HURUF HIJAIYAH (1 Materi + 1 Kuis + 1 Game = 3) -->
+        <div class="bab-accordion open" data-bab="1">
+          <button type="button" class="side-group-toggle">
+            <span class="bab-title-wrap">
+              <span class="bab-num-badge">1</span>
+              <span>Huruf Hijaiyah</span>
+            </span>
+            <span class="bab-meta-right">
+              <span class="bab-count-pill" data-bab-count="1">0/3</span>
+              <span class="bab-arrow">▼</span>
+            </span>
+          </button>
+          <div class="subbab-group-list">
+            <button type="button" class="bab-btn sub-btn active" data-type="materi" data-panel="panel-1-1">
+              <span class="sub-btn-left">
+                <span class="sub-badge sub-badge-materi">Materi</span>
+                <span>1.1 29 Huruf Hijaiyah</span>
+              </span>
+              <span class="done-check">✓</span>
+            </button>
+            <button type="button" class="bab-btn sub-btn" data-type="kuis" data-panel="panel-1-kuis">
+              <span class="sub-btn-left">
+                <span class="sub-badge sub-badge-kuis">Kuis</span>
+                <span>1.2 Quiz Huruf Hijaiyah</span>
+              </span>
+              <span class="done-check">✓</span>
+            </button>
+            <button type="button" class="bab-btn sub-btn" data-type="game" data-panel="panel-1-game">
+              <span class="sub-btn-left">
+                <span class="sub-badge sub-badge-game">Game</span>
+                <span>1.3 Game Huruf Hijaiyah</span>
+              </span>
+              <span class="done-check">✓</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- BAB 2: TANDA BACA DAN WAQAF (11 Materi + 1 Kuis + 1 Game = 13) -->
+        <div class="bab-accordion" data-bab="2">
+          <button type="button" class="side-group-toggle">
+            <span class="bab-title-wrap">
+              <span class="bab-num-badge">2</span>
+              <span>Tanda Baca dan Waqaf</span>
+            </span>
+            <span class="bab-meta-right">
+              <span class="bab-count-pill" data-bab-count="2">0/13</span>
+              <span class="bab-arrow">▼</span>
+            </span>
+          </button>
+          <div class="subbab-group-list">
+            <button type="button" class="bab-btn sub-btn" data-type="materi" data-panel="panel-2-1">
+              <span class="sub-btn-left">
+                <span class="sub-badge sub-badge-materi">Materi</span>
+                <span>2.1 Harakat Dasar: Fathah, Kasrah, dan Dhammah</span>
+              </span>
+              <span class="done-check">✓</span>
+            </button>
+            <button type="button" class="bab-btn sub-btn" data-type="materi" data-panel="panel-2-2">
+              <span class="sub-btn-left">
+                <span class="sub-badge sub-badge-materi">Materi</span>
+                <span>2.2 Tanwin</span>
+              </span>
+              <span class="done-check">✓</span>
+            </button>
+            <button type="button" class="bab-btn sub-btn" data-type="materi" data-panel="panel-2-3">
+              <span class="sub-btn-left">
+                <span class="sub-badge sub-badge-materi">Materi</span>
+                <span>2.3 Tasydid</span>
+              </span>
+              <span class="done-check">✓</span>
+            </button>
+            <button type="button" class="bab-btn sub-btn" data-type="materi" data-panel="panel-2-4">
+              <span class="sub-btn-left">
+                <span class="sub-badge sub-badge-materi">Materi</span>
+                <span>2.4 Sukun</span>
+              </span>
+              <span class="done-check">✓</span>
+            </button>
+            <button type="button" class="bab-btn sub-btn" data-type="materi" data-panel="panel-2-5">
+              <span class="sub-btn-left">
+                <span class="sub-badge sub-badge-materi">Materi</span>
+                <span>2.5 Waqaf Mu’annaqah</span>
+              </span>
+              <span class="done-check">✓</span>
+            </button>
+            <button type="button" class="bab-btn sub-btn" data-type="materi" data-panel="panel-2-6">
+              <span class="sub-btn-left">
+                <span class="sub-badge sub-badge-materi">Materi</span>
+                <span>2.6 Al-Washlu Aula</span>
+              </span>
+              <span class="done-check">✓</span>
+            </button>
+            <button type="button" class="bab-btn sub-btn" data-type="materi" data-panel="panel-2-7">
+              <span class="sub-btn-left">
+                <span class="sub-badge sub-badge-materi">Materi</span>
+                <span>2.7 Al-Waqfu Aula</span>
+              </span>
+              <span class="done-check">✓</span>
+            </button>
+            <button type="button" class="bab-btn sub-btn" data-type="materi" data-panel="panel-2-8">
+              <span class="sub-btn-left">
+                <span class="sub-badge sub-badge-materi">Materi</span>
+                <span>2.8 Waqaf Jaiz</span>
+              </span>
+              <span class="done-check">✓</span>
+            </button>
+            <button type="button" class="bab-btn sub-btn" data-type="materi" data-panel="panel-2-9">
+              <span class="sub-btn-left">
+                <span class="sub-badge sub-badge-materi">Materi</span>
+                <span>2.9 Waqaf Mamnu’</span>
+              </span>
+              <span class="done-check">✓</span>
+            </button>
+            <button type="button" class="bab-btn sub-btn" data-type="materi" data-panel="panel-2-10">
+              <span class="sub-btn-left">
+                <span class="sub-badge sub-badge-materi">Materi</span>
+                <span>2.10 Waqaf Lazim</span>
+              </span>
+              <span class="done-check">✓</span>
+            </button>
+            <button type="button" class="bab-btn sub-btn" data-type="materi" data-panel="panel-2-11">
+              <span class="sub-btn-left">
+                <span class="sub-badge sub-badge-materi">Materi</span>
+                <span>2.11 Saktah</span>
+              </span>
+              <span class="done-check">✓</span>
+            </button>
+            <button type="button" class="bab-btn sub-btn" data-type="kuis" data-panel="panel-2-kuis">
+              <span class="sub-btn-left">
+                <span class="sub-badge sub-badge-kuis">Kuis</span>
+                <span>2.12 Quiz Tanda Baca dan Waqaf</span>
+              </span>
+              <span class="done-check">✓</span>
+            </button>
+            <button type="button" class="bab-btn sub-btn" data-type="game" data-panel="panel-2-game">
+              <span class="sub-btn-left">
+                <span class="sub-badge sub-badge-game">Game</span>
+                <span>2.13 Game Tanda Baca dan Waqaf</span>
+              </span>
+              <span class="done-check">✓</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- BAB 3: HUKUM MAD (5 Materi + 1 Kuis + 1 Game = 7) -->
+        <div class="bab-accordion" data-bab="3">
+          <button type="button" class="side-group-toggle">
+            <span class="bab-title-wrap">
+              <span class="bab-num-badge">3</span>
+              <span>Hukum Mad</span>
+            </span>
+            <span class="bab-meta-right">
+              <span class="bab-count-pill" data-bab-count="3">0/7</span>
+              <span class="bab-arrow">▼</span>
+            </span>
+          </button>
+          <div class="subbab-group-list">
+            <button type="button" class="bab-btn sub-btn" data-type="materi" data-panel="panel-3-1">
+              <span class="sub-btn-left">
+                <span class="sub-badge sub-badge-materi">Materi</span>
+                <span>3.1 Hukum Mad Secara Umum</span>
+              </span>
+              <span class="done-check">✓</span>
+            </button>
+            <button type="button" class="bab-btn sub-btn" data-type="materi" data-panel="panel-3-2">
+              <span class="sub-btn-left">
+                <span class="sub-badge sub-badge-materi">Materi</span>
+                <span>3.2 Mad Thabi’i</span>
+              </span>
+              <span class="done-check">✓</span>
+            </button>
+            <button type="button" class="bab-btn sub-btn" data-type="materi" data-panel="panel-3-3">
+              <span class="sub-btn-left">
+                <span class="sub-badge sub-badge-materi">Materi</span>
+                <span>3.3 Mad Far’i dan Panjangnya</span>
+              </span>
+              <span class="done-check">✓</span>
+            </button>
+            <button type="button" class="bab-btn sub-btn" data-type="materi" data-panel="panel-3-4">
+              <span class="sub-btn-left">
+                <span class="sub-badge sub-badge-materi">Materi</span>
+                <span>3.4 Mad Far’i dan Penjelasan 14 Macamnya</span>
+              </span>
+              <span class="done-check">✓</span>
+            </button>
+            <button type="button" class="bab-btn sub-btn" data-type="materi" data-panel="panel-3-5">
+              <span class="sub-btn-left">
+                <span class="sub-badge sub-badge-materi">Materi</span>
+                <span>3.5 Kesimpulan Akhir</span>
+              </span>
+              <span class="done-check">✓</span>
+            </button>
+            <button type="button" class="bab-btn sub-btn" data-type="kuis" data-panel="panel-3-kuis">
+              <span class="sub-btn-left">
+                <span class="sub-badge sub-badge-kuis">Kuis</span>
+                <span>3.6 Quiz Hukum Mad</span>
+              </span>
+              <span class="done-check">✓</span>
+            </button>
+            <button type="button" class="bab-btn sub-btn" data-type="game" data-panel="panel-3-game">
+              <span class="sub-btn-left">
+                <span class="sub-badge sub-badge-game">Game</span>
+                <span>3.7 Game Hukum Mad</span>
+              </span>
+              <span class="done-check">✓</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- BAB 4: NUN MATI DAN TANWIN (4 Materi + 1 Kuis + 1 Game = 6) -->
+        <div class="bab-accordion" data-bab="4">
+          <button type="button" class="side-group-toggle">
+            <span class="bab-title-wrap">
+              <span class="bab-num-badge">4</span>
+              <span>Nun Mati dan Tanwin</span>
+            </span>
+            <span class="bab-meta-right">
+              <span class="bab-count-pill" data-bab-count="4">0/6</span>
+              <span class="bab-arrow">▼</span>
+            </span>
+          </button>
+          <div class="subbab-group-list">
+            <button type="button" class="bab-btn sub-btn" data-type="materi" data-panel="panel-4-1">
+              <span class="sub-btn-left">
+                <span class="sub-badge sub-badge-materi">Materi</span>
+                <span>4.1 Izhar</span>
+              </span>
+              <span class="done-check">✓</span>
+            </button>
+            <button type="button" class="bab-btn sub-btn" data-type="materi" data-panel="panel-4-2">
+              <span class="sub-btn-left">
+                <span class="sub-badge sub-badge-materi">Materi</span>
+                <span>4.2 Idhgom</span>
+              </span>
+              <span class="done-check">✓</span>
+            </button>
+            <button type="button" class="bab-btn sub-btn" data-type="materi" data-panel="panel-4-3">
+              <span class="sub-btn-left">
+                <span class="sub-badge sub-badge-materi">Materi</span>
+                <span>4.3 Iqlab</span>
+              </span>
+              <span class="done-check">✓</span>
+            </button>
+            <button type="button" class="bab-btn sub-btn" data-type="materi" data-panel="panel-4-4">
+              <span class="sub-btn-left">
+                <span class="sub-badge sub-badge-materi">Materi</span>
+                <span>4.4 Ikhfa</span>
+              </span>
+              <span class="done-check">✓</span>
+            </button>
+            <button type="button" class="bab-btn sub-btn" data-type="kuis" data-panel="panel-4-kuis">
+              <span class="sub-btn-left">
+                <span class="sub-badge sub-badge-kuis">Kuis</span>
+                <span>4.5 Kuis Nun Mati dan Tanwin</span>
+              </span>
+              <span class="done-check">✓</span>
+            </button>
+            <button type="button" class="bab-btn sub-btn" data-type="game" data-panel="panel-4-game">
+              <span class="sub-btn-left">
+                <span class="sub-badge sub-badge-game">Game</span>
+                <span>4.6 Game Nun Mati dan Tanwin</span>
+              </span>
+              <span class="done-check">✓</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- BAB 5: HUKUM MIM SUKUN (3 Materi + 1 Kuis + 1 Game = 5) -->
+        <div class="bab-accordion" data-bab="5">
+          <button type="button" class="side-group-toggle">
+            <span class="bab-title-wrap">
+              <span class="bab-num-badge">5</span>
+              <span>Hukum Mim Sukun</span>
+            </span>
+            <span class="bab-meta-right">
+              <span class="bab-count-pill" data-bab-count="5">0/5</span>
+              <span class="bab-arrow">▼</span>
+            </span>
+          </button>
+          <div class="subbab-group-list">
+            <button type="button" class="bab-btn sub-btn" data-type="materi" data-panel="panel-5-1">
+              <span class="sub-btn-left">
+                <span class="sub-badge sub-badge-materi">Materi</span>
+                <span>5.1 Ikhfa Syafawi</span>
+              </span>
+              <span class="done-check">✓</span>
+            </button>
+            <button type="button" class="bab-btn sub-btn" data-type="materi" data-panel="panel-5-2">
+              <span class="sub-btn-left">
+                <span class="sub-badge sub-badge-materi">Materi</span>
+                <span>5.2 Idgham Mimi</span>
+              </span>
+              <span class="done-check">✓</span>
+            </button>
+            <button type="button" class="bab-btn sub-btn" data-type="materi" data-panel="panel-5-3">
+              <span class="sub-btn-left">
+                <span class="sub-badge sub-badge-materi">Materi</span>
+                <span>5.3 Idzhar Syafawi</span>
+              </span>
+              <span class="done-check">✓</span>
+            </button>
+            <button type="button" class="bab-btn sub-btn" data-type="kuis" data-panel="panel-5-kuis">
+              <span class="sub-btn-left">
+                <span class="sub-badge sub-badge-kuis">Kuis</span>
+                <span>5.4 Kuis Hukum Mim Sukun</span>
+              </span>
+              <span class="done-check">✓</span>
+            </button>
+            <button type="button" class="bab-btn sub-btn" data-type="game" data-panel="panel-5-game">
+              <span class="sub-btn-left">
+                <span class="sub-badge sub-badge-game">Game</span>
+                <span>5.5 Game Hukum Mim Sukun</span>
+              </span>
+              <span class="done-check">✓</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="empty-search-msg" id="emptySearchMsg">Subbab tidak ditemukan. Coba kata kunci lain!</div>
+      </nav>
+    </aside>
+
+    <!-- ===== AREA KONTEN: INTERACTIVE LEARNING STAGE ===== -->
+    <main class="content" id="konten">
+
+      <!-- Bilah Atas Stage: Breadcrumb, Tandai Selesai & Mode Fokus -->
+      <div class="stage-topbar">
+        <span class="stage-breadcrumb" id="stageBreadcrumb">Bab 1: Huruf Hijaiyah › Subbab 1.1</span>
+        <div class="stage-actions">
+          <button type="button" class="pill-action-btn" id="toggleDoneBtn" onclick="toggleCurrentSubbabDone()">✓ Tandai Selesai</button>
+          <button type="button" class="pill-action-btn" id="focusModeBtn" onclick="toggleFocusMode()">🖥️ Mode Fokus</button>
+        </div>
+      </div>
+
+      <!-- Strip Pill Navigasi Cepat Antar-Subbab di Bab Aktif -->
+      <div class="quick-subbab-strip" id="quickSubbabStrip" aria-label="Navigasi cepat subbab"></div>
+
+      <!-- =========================================================
+           BAB 1: HURUF HIJAIYAH
+           ========================================================= -->
+      <section class="panel" id="panel-1-1">
+        <h2>Bab 1: Huruf Hijaiyah</h2>
+        <h3 class="sub-title"><span class="tag tag-materi">Materi</span> Subbab 1.1: 29 Huruf Hijaiyah</h3>
+        <div class="embed-wrap">
+          <iframe loading="lazy" src="https://www.canva.com/design/DAHdncu5Emc/ZTNCRYw3DZR79c0LWAeduQ/watch?embed" title="Materi 29 Huruf Hijaiyah" allow="fullscreen" allowfullscreen></iframe>
+        </div>
+        <p class="embed-note">
+          <a href="https://www.canva.com/design/DAHdncu5Emc/ZTNCRYw3DZR79c0LWAeduQ/watch?utm_content=DAHdncu5Emc&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link" target="_blank" rel="noopener">Desain</a> oleh mumtazu ni'amih
+        </p>
+        <div class="panel-toolbar">
+          <button type="button" class="step-btn secondary" onclick="toggleFullscreenFrame(this)">⛶ Layar Penuh</button>
+          <div class="nav-step-group">
+            <button type="button" class="step-btn" onclick="completeAndGo('panel-1-kuis')">Selesai &amp; Lanjut Quiz →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-1-kuis" hidden>
+        <h2>Bab 1: Huruf Hijaiyah</h2>
+        <h3 class="sub-title"><span class="tag tag-kuis">Quiz</span> Subbab 1.2: Quiz Huruf Hijaiyah</h3>
+        <iframe class="form-frame" src="https://forms.gle/gBUdeNmVJ1FcFQAh9" title="Quiz Huruf Hijaiyah" loading="lazy">Memuat kuis…</iframe>
+        <div class="panel-toolbar">
+          <div class="nav-step-group">
+            <button type="button" class="step-btn secondary" onclick="goToSubbab('panel-1-1')">← Subbab Sebelumnya</button>
+            <a href="https://forms.gle/gBUdeNmVJ1FcFQAh9" target="_blank" rel="noopener" class="step-btn secondary">↗ Buka Quiz di Tab Baru</a>
+          </div>
+          <div class="nav-step-group">
+            <button type="button" class="step-btn" onclick="completeAndGo('panel-1-game')">Selesai &amp; Lanjut Game →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-1-game" hidden>
+        <h2>Bab 1: Huruf Hijaiyah</h2>
+        <h3 class="sub-title"><span class="tag tag-game">Game</span> Subbab 1.3: Game Huruf Hijaiyah</h3>
+        <div class="game-launcher-card">
+          <div class="game-icon-circle">🎮</div>
+          <span class="game-launcher-badge">Mini-Game Interaktif Bab 1</span>
+          <h4>Petualangan Mengenal 29 Huruf Hijaiyah</h4>
+          <p>Uji ketangkasanmu mengenali bentuk dan nama huruf-huruf Hijaiyah melalui permainan interaktif seru! Klik tombol di bawah ini untuk membuka game di tab baru.</p>
+          <div class="game-launch-actions">
+            <a href="https://share.gemini.google/uHwFU8Ww9yIl" target="_blank" rel="noopener" class="game-launch-btn">🎮 Mainkan Game Huruf Hijaiyah ↗</a>
+          </div>
+          <p class="game-helper-note">Game akan terbuka di halaman penuh tab baru agar lebih nyaman dimainkan.</p>
+        </div>
+        <div class="panel-toolbar">
+          <div class="nav-step-group">
+            <button type="button" class="step-btn secondary" onclick="goToSubbab('panel-1-kuis')">← Subbab Sebelumnya</button>
+          </div>
+          <div class="nav-step-group">
+            <button type="button" class="step-btn" onclick="completeAndGo('panel-2-1')">Selesai &amp; Lanjut Bab 2 →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           BAB 2: TANDA BACA DAN WAQAF
+           ========================================================= -->
+      <section class="panel" id="panel-2-1" hidden>
+        <h2>Bab 2: Tanda Baca dan Waqaf</h2>
+        <h3 class="sub-title"><span class="tag tag-materi">Materi Harakat (Tanda Baca)</span> Subbab 2.1: Harakat Dasar: Fathah, Kasrah, dan Dhammah</h3>
+        <div class="embed-wrap">
+          <iframe src="https://www.youtube.com/embed/LOuZVvujF0M?si=JCyAFgKLwxJOTWQ3" title="Video Harakat Dasar: Fathah, Kasrah, dan Dhammah" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="panel-toolbar">
+          <button type="button" class="step-btn secondary" onclick="goToSubbab('panel-1-game')">← Bab 1: Game</button>
+          <div class="nav-step-group">
+            <button type="button" class="step-btn" onclick="completeAndGo('panel-2-2')">Selesai &amp; Subbab 2.2 →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-2-2" hidden>
+        <h2>Bab 2: Tanda Baca dan Waqaf</h2>
+        <h3 class="sub-title"><span class="tag tag-materi">Materi Harakat (Tanda Baca)</span> Subbab 2.2: Tanwin</h3>
+        <div class="embed-wrap">
+          <iframe src="https://www.youtube.com/embed/nUB21H1bilA?si=0PbraW9ikjS1cX9t" title="Video Tanwin" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="panel-toolbar">
+          <button type="button" class="step-btn secondary" onclick="goToSubbab('panel-2-1')">← Subbab Sebelumnya</button>
+          <div class="nav-step-group">
+            <button type="button" class="step-btn" onclick="completeAndGo('panel-2-3')">Selesai &amp; Subbab 2.3 →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-2-3" hidden>
+        <h2>Bab 2: Tanda Baca dan Waqaf</h2>
+        <h3 class="sub-title"><span class="tag tag-materi">Materi Harakat (Tanda Baca)</span> Subbab 2.3: Tasydid</h3>
+        <div class="embed-wrap">
+          <iframe src="https://www.youtube.com/embed/gb-jONYuNzY?si=7Se8BNtYN9-fg21D" title="Video Tasydid" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="panel-toolbar">
+          <button type="button" class="step-btn secondary" onclick="goToSubbab('panel-2-2')">← Subbab Sebelumnya</button>
+          <div class="nav-step-group">
+            <button type="button" class="step-btn" onclick="completeAndGo('panel-2-4')">Selesai &amp; Subbab 2.4 →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-2-4" hidden>
+        <h2>Bab 2: Tanda Baca dan Waqaf</h2>
+        <h3 class="sub-title"><span class="tag tag-materi">Materi Harakat (Tanda Baca)</span> Subbab 2.4: Sukun</h3>
+        <div class="embed-wrap">
+          <iframe src="https://www.youtube.com/embed/q5Ae0Hg_NYk?si=AEVu3ThdCJfg9mCS" title="Video Sukun" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="panel-toolbar">
+          <button type="button" class="step-btn secondary" onclick="goToSubbab('panel-2-3')">← Subbab Sebelumnya</button>
+          <div class="nav-step-group">
+            <button type="button" class="step-btn" onclick="completeAndGo('panel-2-5')">Selesai &amp; Subbab 2.5 →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-2-5" hidden>
+        <h2>Bab 2: Tanda Baca dan Waqaf</h2>
+        <h3 class="sub-title"><span class="tag tag-materi">Materi Tanda Waqaf</span> Subbab 2.5: Waqaf Mu’annaqah</h3>
+        <div class="embed-wrap">
+          <iframe src="https://www.youtube.com/embed/zkEjkXlUoDg?si=79cgMq5gd_D8qu1x" title="Video Waqaf Mu’annaqah" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="panel-toolbar">
+          <button type="button" class="step-btn secondary" onclick="goToSubbab('panel-2-4')">← Subbab Sebelumnya</button>
+          <div class="nav-step-group">
+            <button type="button" class="step-btn" onclick="completeAndGo('panel-2-6')">Selesai &amp; Subbab 2.6 →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-2-6" hidden>
+        <h2>Bab 2: Tanda Baca dan Waqaf</h2>
+        <h3 class="sub-title"><span class="tag tag-materi">Materi Tanda Waqaf</span> Subbab 2.6: Al-Washlu Aula</h3>
+        <div class="embed-wrap">
+          <iframe src="https://www.youtube.com/embed/YvBNpZSaEFA?si=SiWdPS1v6u4TjjWF" title="Video Al-Washlu Aula" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="panel-toolbar">
+          <button type="button" class="step-btn secondary" onclick="goToSubbab('panel-2-5')">← Subbab Sebelumnya</button>
+          <div class="nav-step-group">
+            <button type="button" class="step-btn" onclick="completeAndGo('panel-2-7')">Selesai &amp; Subbab 2.7 →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-2-7" hidden>
+        <h2>Bab 2: Tanda Baca dan Waqaf</h2>
+        <h3 class="sub-title"><span class="tag tag-materi">Materi Tanda Waqaf</span> Subbab 2.7: Al-Waqfu Aula</h3>
+        <div class="embed-wrap">
+          <iframe src="https://www.youtube.com/embed/JqorTEZnPRg?si=-SzNJV33Q5QJZFRN" title="Video Al-Waqfu Aula" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="panel-toolbar">
+          <button type="button" class="step-btn secondary" onclick="goToSubbab('panel-2-6')">← Subbab Sebelumnya</button>
+          <div class="nav-step-group">
+            <button type="button" class="step-btn" onclick="completeAndGo('panel-2-8')">Selesai &amp; Subbab 2.8 →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-2-8" hidden>
+        <h2>Bab 2: Tanda Baca dan Waqaf</h2>
+        <h3 class="sub-title"><span class="tag tag-materi">Materi Tanda Waqaf</span> Subbab 2.8: Waqaf Jaiz</h3>
+        <div class="embed-wrap">
+          <iframe src="https://www.youtube.com/embed/qglzMCEC3S4?si=sLmdzH-CGWcjfgq7" title="Video Waqaf Jaiz" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="panel-toolbar">
+          <button type="button" class="step-btn secondary" onclick="goToSubbab('panel-2-7')">← Subbab Sebelumnya</button>
+          <div class="nav-step-group">
+            <button type="button" class="step-btn" onclick="completeAndGo('panel-2-9')">Selesai &amp; Subbab 2.9 →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-2-9" hidden>
+        <h2>Bab 2: Tanda Baca dan Waqaf</h2>
+        <h3 class="sub-title"><span class="tag tag-materi">Materi Tanda Waqaf</span> Subbab 2.9: Waqaf Mamnu’</h3>
+        <div class="embed-wrap">
+          <iframe src="https://www.youtube.com/embed/xFlVFS3XbN4?si=0bgkK9Yc4yuOmWqP" title="Video Waqaf Mamnu’" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="panel-toolbar">
+          <button type="button" class="step-btn secondary" onclick="goToSubbab('panel-2-8')">← Subbab Sebelumnya</button>
+          <div class="nav-step-group">
+            <button type="button" class="step-btn" onclick="completeAndGo('panel-2-10')">Selesai &amp; Subbab 2.10 →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-2-10" hidden>
+        <h2>Bab 2: Tanda Baca dan Waqaf</h2>
+        <h3 class="sub-title"><span class="tag tag-materi">Materi Tanda Waqaf</span> Subbab 2.10: Waqaf Lazim</h3>
+        <div class="embed-wrap">
+          <iframe src="https://www.youtube.com/embed/ZCbw6ShxEqQ?si=m0lAFKtYMEruXhtP" title="Video Waqaf Lazim" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="panel-toolbar">
+          <button type="button" class="step-btn secondary" onclick="goToSubbab('panel-2-9')">← Subbab Sebelumnya</button>
+          <div class="nav-step-group">
+            <button type="button" class="step-btn" onclick="completeAndGo('panel-2-11')">Selesai &amp; Subbab 2.11 →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-2-11" hidden>
+        <h2>Bab 2: Tanda Baca dan Waqaf</h2>
+        <h3 class="sub-title"><span class="tag tag-materi">Materi Tanda Waqaf</span> Subbab 2.11: Saktah</h3>
+        <div class="embed-wrap">
+          <iframe src="https://www.youtube.com/embed/Zy66ypjVCS4?si=d8NramF6dfrOX0ew" title="Video Saktah" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="panel-toolbar">
+          <button type="button" class="step-btn secondary" onclick="goToSubbab('panel-2-10')">← Subbab Sebelumnya</button>
+          <div class="nav-step-group">
+            <button type="button" class="step-btn" onclick="completeAndGo('panel-2-kuis')">Selesai &amp; Lanjut Quiz →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-2-kuis" hidden>
+        <h2>Bab 2: Tanda Baca dan Waqaf</h2>
+        <h3 class="sub-title"><span class="tag tag-kuis">Quiz</span> Subbab 2.12: Quiz Tanda Baca dan Waqaf</h3>
+        <iframe class="form-frame" src="https://docs.google.com/forms/d/e/1FAIpQLSf_5lt8XQ1BsP4tZT223X5ULnGKADAiJEOSPe2Y6dLxpd7yDw/viewform?embedded=true" title="Quiz Tanda Baca dan Waqaf" loading="lazy">Memuat…</iframe>
+        <div class="panel-toolbar">
+          <div class="nav-step-group">
+            <button type="button" class="step-btn secondary" onclick="goToSubbab('panel-2-11')">← Subbab Sebelumnya</button>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSf_5lt8XQ1BsP4tZT223X5ULnGKADAiJEOSPe2Y6dLxpd7yDw/viewform" target="_blank" rel="noopener" class="step-btn secondary">↗ Buka Quiz di Tab Baru</a>
+          </div>
+          <div class="nav-step-group">
+            <button type="button" class="step-btn" onclick="completeAndGo('panel-2-game')">Selesai &amp; Lanjut Game →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-2-game" hidden>
+        <h2>Bab 2: Tanda Baca dan Waqaf</h2>
+        <h3 class="sub-title"><span class="tag tag-game">Game</span> Subbab 2.13: Game Tanda Baca dan Waqaf</h3>
+        <div class="game-launcher-card">
+          <div class="game-icon-circle">🎮</div>
+          <span class="game-launcher-badge">Mini-Game Interaktif Bab 2</span>
+          <h4>Petualangan Harakat &amp; Tanda Waqaf</h4>
+          <p>Berlatih membedakan harakat dasar, tanwin, tasydid, sukun, serta tanda-tanda waqaf secara interaktif! Pilih permainan di bawah ini untuk langsung bermain di tab baru.</p>
+          <div class="game-launch-actions">
+            <a href="https://share.gemini.google/tGvt8Dry34UN" target="_blank" rel="noopener" class="game-launch-btn">🎮 Game Tanda Baca (Harakat) ↗</a>
+            <a href="https://share.gemini.google/lDCy2rrFhgK6" target="_blank" rel="noopener" class="game-launch-btn alt-btn">🎮 Game Tanda Waqaf ↗</a>
+          </div>
+          <p class="game-helper-note">Game akan terbuka di halaman penuh tab baru agar lebih nyaman dimainkan.</p>
+        </div>
+        <div class="panel-toolbar">
+          <div class="nav-step-group">
+            <button type="button" class="step-btn secondary" onclick="goToSubbab('panel-2-kuis')">← Subbab Sebelumnya</button>
+          </div>
+          <div class="nav-step-group">
+            <button type="button" class="step-btn" onclick="completeAndGo('panel-3-1')">Selesai &amp; Lanjut Bab 3 →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           BAB 3: HUKUM MAD
+           ========================================================= -->
+      <section class="panel" id="panel-3-1" hidden>
+        <h2>Bab 3: Hukum Mad</h2>
+        <h3 class="sub-title"><span class="tag tag-materi">Materi</span> Subbab 3.1: Hukum Mad Secara Umum</h3>
+        <div class="embed-wrap">
+          <iframe src="https://www.youtube.com/embed/iv3wX3i8klw?si=9yBRnCOjXzheQh1V" title="Video Hukum Mad Secara Umum" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="panel-toolbar">
+          <button type="button" class="step-btn secondary" onclick="goToSubbab('panel-2-game')">← Bab 2: Game</button>
+          <div class="nav-step-group">
+            <button type="button" class="step-btn" onclick="completeAndGo('panel-3-2')">Selesai &amp; Mad Thabi’i →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-3-2" hidden>
+        <h2>Bab 3: Hukum Mad</h2>
+        <h3 class="sub-title"><span class="tag tag-materi">Materi</span> Subbab 3.2: Mad Thabi’i</h3>
+        <div class="embed-wrap">
+          <iframe src="https://www.youtube.com/embed/FMi4Gv8ZxKY?si=I7Gu0AdiDgSumpRF" title="Video Mad Thabi’i" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="panel-toolbar">
+          <button type="button" class="step-btn secondary" onclick="goToSubbab('panel-3-1')">← Subbab Sebelumnya</button>
+          <div class="nav-step-group">
+            <button type="button" class="step-btn" onclick="completeAndGo('panel-3-3')">Selesai &amp; Mad Far’i →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-3-3" hidden>
+        <h2>Bab 3: Hukum Mad</h2>
+        <h3 class="sub-title"><span class="tag tag-materi">Materi</span> Subbab 3.3: Mad Far’i dan Panjangnya</h3>
+        <div class="embed-wrap">
+          <iframe src="https://www.youtube.com/embed/72FxfW3R-iQ?si=8FxrejoGDpFXNQ-S" title="Video Mad Far’i dan Panjangnya" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="panel-toolbar">
+          <button type="button" class="step-btn secondary" onclick="goToSubbab('panel-3-2')">← Subbab Sebelumnya</button>
+          <div class="nav-step-group">
+            <button type="button" class="step-btn" onclick="completeAndGo('panel-3-4')">Selesai &amp; 14 Macam Mad →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-3-4" hidden>
+        <h2>Bab 3: Hukum Mad</h2>
+        <h3 class="sub-title"><span class="tag tag-materi">Materi</span> Subbab 3.4: Mad Far’i dan Penjelasan 14 Macamnya</h3>
+        <div class="embed-wrap">
+          <iframe src="https://www.youtube.com/embed/ELKaAGm0-PI?si=QpxfYeSb30SAkzxM" title="Video Mad Far’i dan Penjelasan 14 Macamnya" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="panel-toolbar">
+          <button type="button" class="step-btn secondary" onclick="goToSubbab('panel-3-3')">← Subbab Sebelumnya</button>
+          <div class="nav-step-group">
+            <button type="button" class="step-btn" onclick="completeAndGo('panel-3-5')">Selesai &amp; Kesimpulan →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-3-5" hidden>
+        <h2>Bab 3: Hukum Mad</h2>
+        <h3 class="sub-title"><span class="tag tag-materi">Materi</span> Subbab 3.5: Kesimpulan Akhir</h3>
+        <div class="embed-wrap">
+          <iframe src="https://www.youtube.com/embed/ELKaAGm0-PI?si=IbUIFduqDQE69mZf" title="Video Kesimpulan Akhir" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="panel-toolbar">
+          <button type="button" class="step-btn secondary" onclick="goToSubbab('panel-3-4')">← Subbab Sebelumnya</button>
+          <div class="nav-step-group">
+            <button type="button" class="step-btn" onclick="completeAndGo('panel-3-kuis')">Selesai &amp; Lanjut Quiz →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-3-kuis" hidden>
+        <h2>Bab 3: Hukum Mad</h2>
+        <h3 class="sub-title"><span class="tag tag-kuis">Quiz</span> Subbab 3.6: Quiz Hukum Mad</h3>
+        <iframe class="form-frame" src="https://docs.google.com/forms/d/e/1FAIpQLSdjb66gOInqj7KPFxSzwchla_zA7s-VLrrEYdU1xjveLNnQGg/viewform?embedded=true" title="Quiz Hukum Mad" loading="lazy">Memuat kuis…</iframe>
+        <div class="panel-toolbar">
+          <div class="nav-step-group">
+            <button type="button" class="step-btn secondary" onclick="goToSubbab('panel-3-5')">← Subbab Sebelumnya</button>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSdjb66gOInqj7KPFxSzwchla_zA7s-VLrrEYdU1xjveLNnQGg/viewform" target="_blank" rel="noopener" class="step-btn secondary">↗ Buka Quiz di Tab Baru</a>
+          </div>
+          <div class="nav-step-group">
+            <button type="button" class="step-btn" onclick="completeAndGo('panel-3-game')">Selesai &amp; Lanjut Game →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-3-game" hidden>
+        <h2>Bab 3: Hukum Mad</h2>
+        <h3 class="sub-title"><span class="tag tag-game">Game</span> Subbab 3.7: Game Hukum Mad</h3>
+        <div class="game-launcher-card">
+          <div class="game-icon-circle">🎮</div>
+          <span class="game-launcher-badge">Mini-Game Interaktif Bab 3</span>
+          <h4>Misteri Panjang Bacaan Hukum Mad</h4>
+          <p>Tebak jenis Mad Thabi’i dan Mad Far’i beserta panjang ketukannya melalui tantangan interaktif yang seru! Klik tombol di bawah ini untuk membuka game di tab baru.</p>
+          <div class="game-launch-actions">
+            <a href="https://share.gemini.google/L6igrPvRCKdU" target="_blank" rel="noopener" class="game-launch-btn">🎮 Mainkan Game Hukum Mad ↗</a>
+          </div>
+          <p class="game-helper-note">Game akan terbuka di halaman penuh tab baru agar lebih nyaman dimainkan.</p>
+        </div>
+        <div class="panel-toolbar">
+          <div class="nav-step-group">
+            <button type="button" class="step-btn secondary" onclick="goToSubbab('panel-3-kuis')">← Subbab Sebelumnya</button>
+          </div>
+          <div class="nav-step-group">
+            <button type="button" class="step-btn" onclick="completeAndGo('panel-4-1')">Selesai &amp; Lanjut Bab 4 →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           BAB 4: NUN MATI DAN TANWIN
+           ========================================================= -->
+      <section class="panel" id="panel-4-1" hidden>
+        <h2>Bab 4: Nun Mati dan Tanwin</h2>
+        <h3 class="sub-title"><span class="tag tag-materi">Materi</span> Subbab 4.1: Izhar</h3>
+        <div class="embed-wrap">
+          <iframe src="https://www.youtube.com/embed/-r1G0iiHc48?si=w3RVqC83hzBbJ2hI" title="Video Izhar" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="panel-toolbar">
+          <button type="button" class="step-btn secondary" onclick="goToSubbab('panel-3-game')">← Bab 3: Game Mad</button>
+          <div class="nav-step-group">
+            <button type="button" class="step-btn" onclick="completeAndGo('panel-4-2')">Selesai &amp; Idhgom →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-4-2" hidden>
+        <h2>Bab 4: Nun Mati dan Tanwin</h2>
+        <h3 class="sub-title"><span class="tag tag-materi">Materi</span> Subbab 4.2: Idhgom</h3>
+        <div class="embed-wrap">
+          <iframe src="https://www.youtube.com/embed/ULSBaQOXPzs?si=itizJmOFcBkyvHBu" title="Video Idhgom" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="panel-toolbar">
+          <button type="button" class="step-btn secondary" onclick="goToSubbab('panel-4-1')">← Subbab Sebelumnya</button>
+          <div class="nav-step-group">
+            <button type="button" class="step-btn" onclick="completeAndGo('panel-4-3')">Selesai &amp; Iqlab →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-4-3" hidden>
+        <h2>Bab 4: Nun Mati dan Tanwin</h2>
+        <h3 class="sub-title"><span class="tag tag-materi">Materi</span> Subbab 4.3: Iqlab</h3>
+        <div class="embed-wrap">
+          <iframe src="https://www.youtube.com/embed/L_e3Ahb6_sk?si=D47oaxQfWicnkyBU" title="Video Iqlab" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="panel-toolbar">
+          <button type="button" class="step-btn secondary" onclick="goToSubbab('panel-4-2')">← Subbab Sebelumnya</button>
+          <div class="nav-step-group">
+            <button type="button" class="step-btn" onclick="completeAndGo('panel-4-4')">Selesai &amp; Ikhfa →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-4-4" hidden>
+        <h2>Bab 4: Nun Mati dan Tanwin</h2>
+        <h3 class="sub-title"><span class="tag tag-materi">Materi</span> Subbab 4.4: Ikhfa</h3>
+        <div class="embed-wrap">
+          <iframe src="https://www.youtube.com/embed/3gXl9JLiIFs?si=2PdxV-GmQJH7x523" title="Video Ikhfa" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="panel-toolbar">
+          <button type="button" class="step-btn secondary" onclick="goToSubbab('panel-4-3')">← Subbab Sebelumnya</button>
+          <div class="nav-step-group">
+            <button type="button" class="step-btn" onclick="completeAndGo('panel-4-kuis')">Selesai &amp; Lanjut Kuis →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-4-kuis" hidden>
+        <h2>Bab 4: Nun Mati dan Tanwin</h2>
+        <h3 class="sub-title"><span class="tag tag-kuis">Kuis</span> Subbab 4.5: Kuis Nun Mati dan Tanwin</h3>
+        <iframe class="form-frame" src="https://docs.google.com/forms/d/e/1FAIpQLSdE3yimkCmMjXwPiUKW0ku81hYUAvAvJyKP1LtrKyY3AnEG4A/viewform?embedded=true" title="Kuis Nun Mati dan Tanwin" loading="lazy">Memuat kuis…</iframe>
+        <div class="panel-toolbar">
+          <div class="nav-step-group">
+            <button type="button" class="step-btn secondary" onclick="goToSubbab('panel-4-4')">← Subbab Sebelumnya</button>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSdE3yimkCmMjXwPiUKW0ku81hYUAvAvJyKP1LtrKyY3AnEG4A/viewform" target="_blank" rel="noopener" class="step-btn secondary">↗ Buka Kuis di Tab Baru</a>
+          </div>
+          <div class="nav-step-group">
+            <button type="button" class="step-btn" onclick="completeAndGo('panel-4-game')">Selesai &amp; Lanjut Game →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-4-game" hidden>
+        <h2>Bab 4: Nun Mati dan Tanwin</h2>
+        <h3 class="sub-title"><span class="tag tag-game">Game</span> Subbab 4.6: Game Nun Mati dan Tanwin</h3>
+        <div class="game-launcher-card">
+          <div class="game-icon-circle">🎮</div>
+          <span class="game-launcher-badge">Mini-Game Interaktif Bab 4</span>
+          <h4>Tantangan Izhar, Idgham, Iqlab &amp; Ikhfa</h4>
+          <p>Kelompokkan huruf dan contoh bacaan hukum Nun Mati dan Tanwin dengan cepat dan tepat! Klik tombol di bawah ini untuk membuka game di tab baru.</p>
+          <div class="game-launch-actions">
+            <a href="https://share.gemini.google/dEfyZfXgPfyB" target="_blank" rel="noopener" class="game-launch-btn">🎮 Mainkan Game Nun Mati &amp; Tanwin ↗</a>
+          </div>
+          <p class="game-helper-note">Game akan terbuka di halaman penuh tab baru agar lebih nyaman dimainkan.</p>
+        </div>
+        <div class="panel-toolbar">
+          <div class="nav-step-group">
+            <button type="button" class="step-btn secondary" onclick="goToSubbab('panel-4-kuis')">← Subbab Sebelumnya</button>
+          </div>
+          <div class="nav-step-group">
+            <button type="button" class="step-btn" onclick="completeAndGo('panel-5-1')">Selesai &amp; Lanjut Bab 5 →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           BAB 5: HUKUM MIM SUKUN
+           ========================================================= -->
+      <section class="panel" id="panel-5-1" hidden>
+        <h2>Bab 5: Hukum Mim Sukun</h2>
+        <h3 class="sub-title"><span class="tag tag-materi">Materi</span> Subbab 5.1: Ikhfa Syafawi</h3>
+        <p style="margin-bottom:12px;">Hukum Mim Sukun terbagi menjadi 3 yaitu Ikhfa Syafawi, Idgham Mimi, dan Idzhar Syafawi.</p>
+        <div class="embed-wrap">
+          <iframe src="https://www.youtube.com/embed/goW6_5a_nec?si=pZ2tD7CjAZFaaXM6" title="Video Ikhfa Syafawi" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="panel-toolbar">
+          <button type="button" class="step-btn secondary" onclick="goToSubbab('panel-4-game')">← Bab 4: Game Nun Mati</button>
+          <div class="nav-step-group">
+            <button type="button" class="step-btn" onclick="completeAndGo('panel-5-2')">Selesai &amp; Idgham Mimi →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-5-2" hidden>
+        <h2>Bab 5: Hukum Mim Sukun</h2>
+        <h3 class="sub-title"><span class="tag tag-materi">Materi</span> Subbab 5.2: Idgham Mimi</h3>
+        <p style="margin-bottom:12px;">Hukum Mim Sukun terbagi menjadi 3 yaitu Ikhfa Syafawi, Idgham Mimi, dan Idzhar Syafawi.</p>
+        <div class="embed-wrap">
+          <iframe src="https://www.youtube.com/embed/MFORsh4DolU?si=H_NKCGWUqdIadqMZ" title="Video Idgham Mimi" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="panel-toolbar">
+          <button type="button" class="step-btn secondary" onclick="goToSubbab('panel-5-1')">← Subbab Sebelumnya</button>
+          <div class="nav-step-group">
+            <button type="button" class="step-btn" onclick="completeAndGo('panel-5-3')">Selesai &amp; Idzhar Syafawi →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-5-3" hidden>
+        <h2>Bab 5: Hukum Mim Sukun</h2>
+        <h3 class="sub-title"><span class="tag tag-materi">Materi</span> Subbab 5.3: Idzhar Syafawi</h3>
+        <p style="margin-bottom:12px;">Hukum Mim Sukun terbagi menjadi 3 yaitu Ikhfa Syafawi, Idgham Mimi, dan Idzhar Syafawi.</p>
+        <div class="embed-wrap">
+          <iframe src="https://www.youtube.com/embed/zYWAxdgFm5o?si=2Yu52TfK8smT5gjv" title="Video Idzhar Syafawi" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="panel-toolbar">
+          <button type="button" class="step-btn secondary" onclick="goToSubbab('panel-5-2')">← Subbab Sebelumnya</button>
+          <div class="nav-step-group">
+            <button type="button" class="step-btn" onclick="completeAndGo('panel-5-kuis')">Selesai &amp; Lanjut Kuis →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-5-kuis" hidden>
+        <h2>Bab 5: Hukum Mim Sukun</h2>
+        <h3 class="sub-title"><span class="tag tag-kuis">Kuis</span> Subbab 5.4: Kuis Hukum Mim Sukun</h3>
+        <iframe class="form-frame" src="https://docs.google.com/forms/d/e/1FAIpQLSdgetx5A4IX_JZsYtuAX2vJ8q45Rpq4cPqNvu-fkjGdrnBEqg/viewform?embedded=true" title="Kuis Hukum Mim Sukun" loading="lazy">Loading…</iframe>
+        <div class="panel-toolbar">
+          <div class="nav-step-group">
+            <button type="button" class="step-btn secondary" onclick="goToSubbab('panel-5-3')">← Subbab Sebelumnya</button>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSdgetx5A4IX_JZsYtuAX2vJ8q45Rpq4cPqNvu-fkjGdrnBEqg/viewform" target="_blank" rel="noopener" class="step-btn secondary">↗ Buka Kuis di Tab Baru</a>
+          </div>
+          <div class="nav-step-group">
+            <button type="button" class="step-btn" onclick="completeAndGo('panel-5-game')">Selesai &amp; Lanjut Game →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-5-game" hidden>
+        <h2>Bab 5: Hukum Mim Sukun</h2>
+        <h3 class="sub-title"><span class="tag tag-game">Game</span> Subbab 5.5: Game Hukum Mim Sukun</h3>
+        <div class="game-launcher-card">
+          <div class="game-icon-circle">🎮</div>
+          <span class="game-launcher-badge">Mini-Game Interaktif Bab 5</span>
+          <h4>Petualangan Hukum Mim Sukun</h4>
+          <p>Uji pemahamanmu membedakan Ikhfa Syafawi, Idgham Mimi, dan Idzhar Syafawi dalam permainan akhir yang seru! Klik tombol di bawah ini untuk membuka game di tab baru.</p>
+          <div class="game-launch-actions">
+            <a href="https://share.gemini.google/Es0GN2TeDBVs" target="_blank" rel="noopener" class="game-launch-btn">🎮 Mainkan Game Hukum Mim Sukun ↗</a>
+          </div>
+          <p class="game-helper-note">Game akan terbuka di halaman penuh tab baru agar lebih nyaman dimainkan.</p>
+        </div>
+        <div class="panel-toolbar">
+          <div class="nav-step-group">
+            <button type="button" class="step-btn secondary" onclick="goToSubbab('panel-5-kuis')">← Subbab Sebelumnya</button>
+          </div>
+          <div class="nav-step-group">
+            <button type="button" class="step-btn" onclick="completeAndGo('panel-1-1')">🏆 Selesaikan Modul &amp; Ulangi</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container"><p>Us Squad &bull; Kelas Eksekutif / PAI &bull; 2026</p></div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    (function () {
+      const STORAGE_DONE_KEY = "tajwidkids_completed_panels_v3";
+      const STORAGE_LAST_KEY = "tajwidkids_last_panel_v3";
+
+      let completedSet = new Set(JSON.parse(localStorage.getItem(STORAGE_DONE_KEY) || "[]"));
+      let activePanelId = "panel-1-1";
+      let activeFilter = "all";
+
+      const allSubButtons = Array.from(document.querySelectorAll(".bab-btn.sub-btn"));
+      const allPanels = Array.from(document.querySelectorAll(".panel"));
+      const totalSubbabs = allSubButtons.length;
+
+      function saveState() {
+        localStorage.setItem(STORAGE_DONE_KEY, JSON.stringify(Array.from(completedSet)));
+        localStorage.setItem(STORAGE_LAST_KEY, activePanelId);
+      }
+
+      function activatePanel(panelId) {
+        allSubButtons.forEach(function (btn) {
+          btn.classList.toggle("active", btn.dataset.panel === panelId);
+        });
+        allPanels.forEach(function (panel) {
+          if (panel.id === panelId) {
+            panel.hidden = false;
+            panel.style.display = "block";
+          } else {
+            panel.hidden = true;
+            panel.style.display = "none";
+          }
+        });
+      }
+
+      function updateProgressUI() {
+        const doneCount = completedSet.size;
+        const pct = Math.round((doneCount / totalSubbabs) * 100);
+        const stars = doneCount * 10;
+
+        const pctEl = document.getElementById("progressPercent");
+        const barEl = document.getElementById("progressBarFill");
+        const detailEl = document.getElementById("progressDetailText");
+        const starEl = document.getElementById("starCounter");
+
+        if (pctEl) pctEl.textContent = pct + "%";
+        if (barEl) barEl.style.width = pct + "%";
+        if (detailEl) detailEl.textContent = doneCount + " dari " + totalSubbabs + " subbab selesai";
+        if (starEl) starEl.textContent = "⭐ " + stars + " Bintang";
+
+        allSubButtons.forEach(function (btn) {
+          if (completedSet.has(btn.dataset.panel)) {
+            btn.classList.add("completed");
+          } else {
+            btn.classList.remove("completed");
+          }
+        });
+
+        document.querySelectorAll(".bab-accordion").forEach(function (acc) {
+          const babNum = acc.dataset.bab;
+          const btns = acc.querySelectorAll(".bab-btn.sub-btn");
+          let babDone = 0;
+          btns.forEach(function (b) {
+            if (completedSet.has(b.dataset.panel)) babDone++;
+          });
+          const pill = acc.querySelector('[data-bab-count="' + babNum + '"]');
+          if (pill) pill.textContent = babDone + "/" + btns.length;
+        });
+
+        const toggleDoneBtn = document.getElementById("toggleDoneBtn");
+        if (toggleDoneBtn) {
+          if (completedSet.has(activePanelId)) {
+            toggleDoneBtn.classList.add("done-active");
+            toggleDoneBtn.textContent = "★ Selesai (+10 Bintang)";
+          } else {
+            toggleDoneBtn.classList.remove("done-active");
+            toggleDoneBtn.textContent = "✓ Tandai Selesai";
+          }
+        }
+      }
+
+      function syncStageHeaderAndStrip(panelId) {
+        activePanelId = panelId;
+        localStorage.setItem(STORAGE_LAST_KEY, panelId);
+        activatePanel(panelId);
+
+        const activeBtn = document.querySelector('.bab-btn.sub-btn[data-panel="' + panelId + '"]');
+        const activePanel = document.getElementById(panelId);
+        const breadcrumb = document.getElementById("stageBreadcrumb");
+        const quickStrip = document.getElementById("quickSubbabStrip");
+
+        if (activePanel && breadcrumb) {
+          const babHeading = activePanel.querySelector("h2");
+          const subHeading = activePanel.querySelector("h3.sub-title");
+          const babText = babHeading ? babHeading.textContent.trim() : "";
+          const subText = subHeading ? subHeading.textContent.replace(/^(Materi Harakat \(Tanda Baca\)|Materi Tanda Waqaf|Materi|Quiz|Kuis|Game)\s*/i, "").trim() : "";
+          breadcrumb.textContent = babText + "  ›  " + subText;
+        }
+
+        if (activeBtn && quickStrip) {
+          const accordion = activeBtn.closest(".bab-accordion");
+          quickStrip.innerHTML = "";
+          if (accordion) {
+            accordion.classList.add("open");
+            const siblings = accordion.querySelectorAll(".bab-btn.sub-btn");
+            siblings.forEach(function (sib) {
+              const pill = document.createElement("button");
+              pill.type = "button";
+              pill.className = "quick-pill" + (sib.dataset.panel === panelId ? " active" : "");
+              const labelSpan = sib.querySelector(".sub-btn-left span:last-child");
+              const isDone = completedSet.has(sib.dataset.panel);
+              pill.textContent = (isDone ? "✓ " : "") + (labelSpan ? labelSpan.textContent : sib.textContent);
+              pill.addEventListener("click", function () {
+                window.goToSubbab(sib.dataset.panel);
+              });
+              quickStrip.appendChild(pill);
+            });
+          }
+        }
+
+        updateProgressUI();
+      }
+
+      allSubButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          syncStageHeaderAndStrip(btn.dataset.panel);
+        });
+      });
+
+      document.querySelectorAll(".side-group-toggle").forEach(function (toggleBtn) {
+        toggleBtn.addEventListener("click", function () {
+          const accordion = toggleBtn.closest(".bab-accordion");
+          if (accordion) accordion.classList.toggle("open");
+        });
+      });
+
+      const searchInput = document.getElementById("subbabSearch");
+      const filterButtons = document.querySelectorAll(".filter-pill");
+      const emptyMsg = document.getElementById("emptySearchMsg");
+
+      function applySidebarFilter() {
+        const keyword = (searchInput ? searchInput.value : "").toLowerCase().trim();
+        let totalVisible = 0;
+
+        document.querySelectorAll(".bab-accordion").forEach(function (acc) {
+          let visibleInBab = 0;
+          acc.querySelectorAll(".bab-btn.sub-btn").forEach(function (btn) {
+            const typeMatch = activeFilter === "all" || btn.dataset.type === activeFilter;
+            const textMatch = keyword === "" || btn.textContent.toLowerCase().includes(keyword);
+            if (typeMatch && textMatch) {
+              btn.style.display = "flex";
+              visibleInBab++;
+              totalVisible++;
+            } else {
+              btn.style.display = "none";
+            }
+          });
+
+          if (visibleInBab > 0) {
+            acc.style.display = "block";
+            if (keyword !== "" || activeFilter !== "all") {
+              acc.classList.add("open");
+            }
+          } else {
+            acc.style.display = "none";
+          }
+        });
+
+        if (emptyMsg) {
+          emptyMsg.style.display = totalVisible === 0 ? "block" : "none";
+        }
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener("input", applySidebarFilter);
+      }
+
+      filterButtons.forEach(function (fBtn) {
+        fBtn.addEventListener("click", function () {
+          filterButtons.forEach(function (b) { b.classList.remove("active"); });
+          fBtn.classList.add("active");
+          activeFilter = fBtn.dataset.filter;
+          applySidebarFilter();
+        });
+      });
+
+      window.goToSubbab = function (panelId) {
+        const targetBtn = document.querySelector('.bab-btn.sub-btn[data-panel="' + panelId + '"]');
+        if (targetBtn) {
+          const accordion = targetBtn.closest(".bab-accordion");
+          if (accordion) accordion.classList.add("open");
+          syncStageHeaderAndStrip(panelId);
+          const konten = document.getElementById("konten");
+          if (konten) konten.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      };
+
+      window.completeAndGo = function (nextPanelId) {
+        completedSet.add(activePanelId);
+        saveState();
+        window.goToSubbab(nextPanelId);
+      };
+
+      window.toggleCurrentSubbabDone = function () {
+        if (completedSet.has(activePanelId)) {
+          completedSet.delete(activePanelId);
+        } else {
+          completedSet.add(activePanelId);
+        }
+        saveState();
+        syncStageHeaderAndStrip(activePanelId);
+      };
+
+      window.toggleFocusMode = function () {
+        const workspace = document.getElementById("learnWorkspace");
+        const focusBtn = document.getElementById("focusModeBtn");
+        if (!workspace || !focusBtn) return;
+        const isFocused = workspace.classList.toggle("focus-mode");
+        focusBtn.textContent = isFocused ? "◫ Tampilkan Menu Bab" : "🖥️ Mode Fokus";
+      };
+
+      window.toggleFullscreenFrame = function (btn) {
+        const panel = btn.closest(".panel");
+        if (!panel) return;
+        const iframe = panel.querySelector("iframe");
+        if (!iframe) return;
+        if (iframe.requestFullscreen) {
+          iframe.requestFullscreen();
+        } else if (iframe.webkitRequestFullscreen) {
+          iframe.webkitRequestFullscreen();
+        }
+      };
+
+      const lastSaved = localStorage.getItem(STORAGE_LAST_KEY);
+      const resumeBtn = document.getElementById("resumeBtn");
+      if (lastSaved && lastSaved !== "panel-1-1" && document.getElementById(lastSaved) && resumeBtn) {
+        resumeBtn.style.display = "inline-block";
+        resumeBtn.addEventListener("click", function () {
+          window.goToSubbab(lastSaved);
+        });
+      }
+
+      syncStageHeaderAndStrip("panel-1-1");
+    })();
+  </script>
+</body>
+</html>
